@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="Content-Security-Policy" content="@CSP@" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Readability Scanner · Colin Knapp</title>
+    <link rel="icon" href="book.svg" />
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="app.js"></script>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <img src="book.svg" width="38" height="38" alt="" />Readability<span
+          >by Colin Knapp</span
+        ><a href="#verify">Verify it yourself ↗</a>
+      </nav>
+    </header>
+    <main>
+      <h1>Readability scanner</h1>
+      <div class="privacy">
+        <svg viewBox="0 0 24 24">
+          <path d="M12 2L3 6v6q1 7 9 10 8-3 9-10V6Z M8 12l3 3 5-6" />
+        </svg>
+        <div>
+          <strong>Your text stays on this device.</strong> Everything runs
+          locally in your browser’s WebAssembly engine.<br />Colin Knapp never
+          sees, logs, stores, or receives anything you type or paste here.
+        </div>
+      </div>
+      <div class="workspace">
+        <section class="editor">
+          <div class="bar">
+            <h2><label for="input">Your text</label></h2>
+            <button id="clear">
+              <svg viewBox="0 0 24 24">
+                <path
+                  d="M4 6h16M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7"
+                /></svg
+              >Clear
+            </button>
+          </div>
+          <div class="paper">
+            <div class="samples">
+              Samples <button>Simple</button><button>News</button
+              ><button>Academic</button>
+            </div>
+            <textarea
+              id="input"
+              spellcheck="false"
+              autocomplete="off"
+              autocorrect="off"
+              placeholder="Type or paste English text here…"
+            ></textarea>
+            <div class="scene"></div>
+            <div class="foot">
+              <span id="words"></span><span id="time"></span>
+            </div>
+          </div>
+        </section>
+        <section>
+          <div class="bar">
+            <h2>Reading scores</h2>
+            <button id="copy">
+              <svg viewBox="0 0 24 24">
+                <rect x="8" y="8" width="12" height="13" rx="2" />
+                <path d="M15 5V3H3v13h2" /></svg
+              ><span aria-live="polite">Copy results</span>
+            </button>
+          </div>
+          <div id="scores"></div>
+          <p id="guide">
+            Higher ease means easier reading. Other scores estimate US grade
+            level.<br />* SMOG is less reliable below 30 sentences.
+          </p>
+        </section>
+      </div>
+      <section class="stats">
+        <h2>Text statistics</h2>
+        <dl id="stats"></dl>
+      </section>
+      <section id="verify">
+        <h2>Verify it yourself</h2>
+        <ol>
+          <li>
+            Open DevTools → Network. Clear the list and type or paste. Expect
+            zero requests.
+          </li>
+          <li>
+            Inspect the page’s Content-Security-Policy meta tag.
+            <code>connect-src 'none'</code> blocks network connections from
+            scripts.
+          </li>
+          <li>
+            Switch to Offline in DevTools or enable airplane mode. Keep this tab
+            open and edit again.
+          </li>
+          <li>
+            Download the binary and compare its <code>sha256sum</code> with the
+            digest below. The same bytes run from the JavaScript bundle.
+          </li>
+        </ol>
+        <div class="engine">
+          <b>WebAssembly</b> · @SIZE@ bytes · Last scan
+          <span id="compute"></span> ·
+          <a href="readability_wasm_bg.wasm" download>Download .wasm</a
+          ><br />SHA-256 <code id="hash">@SHA@</code>
+        </div>
+        <a
+          href="https://github.com/Leopere/readability-colinknapp-com"
+          rel="noreferrer"
+          >View source on GitHub ↗</a
+        >
+      </section>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 130">
+<defs>
+<path id="pine" d="M0 0l-6 17 3-1-7 13 5-2-9 16 6-2-10 16 15-3v10h6V54l15 3L8 41l6 2-9-16 5 2-7-13 3 1Z"/>
+<g id="grove"><use href="#pine" transform="translate(4 7) scale(.65)"/><use href="#pine" x="23"/><use href="#pine" transform="translate(44 18) scale(.6)"/><use href="#pine" transform="translate(57 12) scale(.7)"/></g>
+</defs>
+<circle cx="406" cy="64" r="33" fill="#f8cf87"/>
+<path fill="#e2efe7" d="M0 87L78 56 112 65 185 23 206 31 219 27 338 86 379 73 447 44 493 61 580 30V130H0"/>
+<path fill="#c7e2d4" d="M0 56L94 88 157 69 179 74 268 38 304 50 318 48 424 87 580 52V130H0"/>
+<path fill="#a8d0bf" d="M0 82Q45 49 121 85T286 99Q339 70 399 80T580 49V130H0"/>
+<path fill="#79b19f" d="M0 82Q130 76 283 130H0M580 45Q514 87 420 92L284 130H580"/>
+<g fill="#539482"><use href="#grove" transform="translate(0 41)"/><use href="#grove" transform="translate(54 70) scale(.6)"/><use href="#grove" transform="translate(454 63) scale(.7)"/><use href="#grove" transform="translate(497 43)"/></g>
+<g fill="#276e60"><path d="M0 81Q75 116 202 130H0M580 64Q488 119 353 130H580"/><use href="#grove" transform="translate(-24 26) scale(1.4)"/><use href="#grove" transform="translate(523 4) scale(1.7)"/><use href="#grove" transform="translate(489 70) scale(.8)"/></g>
+<path stroke="#48766b" fill="none" stroke-width="1.6" d="M329 25q6 0 9 5 2-6 9-7m-36 12q4 0 6 3 2-4 6-4m32-21q4 0 6 3 2-4 6-4"/>
+</svg>
