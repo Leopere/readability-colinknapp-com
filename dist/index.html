@@ -2,11 +2,12 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; connect-src 'none'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none';" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://bzrcdn.openai.com 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; connect-src https://bzr.openai.com; img-src 'self' https://bzr.openai.com data:; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none';" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>Readability Scanner · Colin Knapp</title>
     <link rel="icon" href="book.svg" />
     <link rel="stylesheet" href="style.css" />
+    <script defer src="analytics.js"></script>
     <script type="module" src="app.js"></script>
   </head>
   <body>
@@ -24,7 +25,7 @@
           <path d="M12 2L3 6v6q1 7 9 10 8-3 9-10V6Z M8 12l3 3 5-6" />
         </svg>
         <div>
-          <strong>Your text stays on this device.</strong> Everything runs
+          <strong>Your text stays on this device.</strong> Readability scoring runs
           locally in your browser’s WebAssembly engine.<br />Colin Knapp never
           sees, logs, stores, or receives anything you type or paste here.
         </div>
@@ -84,13 +85,12 @@
         <h2>Verify it yourself</h2>
         <ol>
           <li>
-            Open DevTools → Network. Clear the list and type or paste. Expect
-            zero requests.
+            Open DevTools → Network. Type or paste and check that your text
+            is not sent with any request.
           </li>
           <li>
-            Inspect the page’s Content-Security-Policy meta tag.
-            <code>connect-src 'none'</code> blocks network connections from
-            scripts.
+            This site uses the ChatGPT Ads pixel to measure visits. The page’s
+            Content-Security-Policy allows connections to <code>bzr.openai.com</code>.
           </li>
           <li>
             Switch to Offline in DevTools or enable airplane mode. Keep this tab

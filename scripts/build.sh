@@ -6,7 +6,7 @@ tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 wasm-bindgen --target web --no-typescript --out-dir "$tmp" target/wasm32-unknown-unknown/release/readability_wasm.wasm
 mkdir -p dist
-cp web/{_headers,style.css,landscape.svg,book.svg} "$tmp/readability_wasm_bg.wasm" dist/
+cp web/{_headers,analytics.js,style.css,landscape.svg,book.svg} "$tmp/readability_wasm_bg.wasm" dist/
 printf 'readability.colinknapp.com' > dist/CNAME
 touch dist/.nojekyll
 node - "$tmp" <<'JS'

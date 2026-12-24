@@ -23,7 +23,7 @@ const headers = Object.fromEntries(
 const csp = headers["Content-Security-Policy"];
 assert.equal(
   csp,
-  "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; connect-src 'none'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none';",
+  "default-src 'self'; script-src 'self' https://bzrcdn.openai.com 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; connect-src https://bzr.openai.com; img-src 'self' https://bzr.openai.com data:; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none';",
 );
 const wasm = readFileSync("readability_wasm_bg.wasm");
 const digest = (bytes) => createHash("sha256").update(bytes).digest("hex");
